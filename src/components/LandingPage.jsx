@@ -22,8 +22,29 @@ const LandingPage = () => {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="absolute top-0 left-0 right-0 z-50 bg-transparent">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="flex items-center justify-between">
+            <div className="text-2xl font-bold text-white">
+              Campaign<span className="text-primary-red">Butler</span>
+            </div>
+            <div className="hidden lg:flex items-center gap-8 text-sm text-white">
+              <a href="#services" className="hover:text-gray-300 transition-colors">Services</a>
+              <a href="#pricing" className="hover:text-gray-300 transition-colors">Pricing</a>
+              <a href="#quick-start" className="hover:text-gray-300 transition-colors">Quick Start</a>
+              <a href="#support" className="hover:text-gray-300 transition-colors">Support</a>
+              <a href="#blog" className="hover:text-gray-300 transition-colors">Blog</a>
+              <button className="bg-primary-red hover:bg-red-600 px-6 py-2 rounded-md transition-colors font-semibold">
+                Contact Us
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-[#0A0E27] via-[#14182F] to-[#0A0E27] text-white overflow-hidden min-h-[600px] lg:min-h-[700px]">
+      <section className="relative bg-gradient-to-br from-[#0A0E27] via-[#14182F] to-[#0A0E27] text-white overflow-hidden min-h-[700px] lg:min-h-[800px]">
         {/* Decorative circles on the right */}
         <div className="absolute right-0 top-0 bottom-0 w-1/2 overflow-hidden">
           <div className="absolute top-20 right-20 w-40 h-40 bg-blue-900/30 rounded-full blur-2xl"></div>
@@ -46,7 +67,7 @@ const LandingPage = () => {
           <div className="absolute bottom-32 right-24 w-28 h-28 bg-blue-700/20 rounded-full blur-2xl"></div>
         </div>
         
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 lg:pt-40 lg:pb-24 relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-6">
               Win Your Next Election<br />
@@ -54,32 +75,36 @@ const LandingPage = () => {
               All-in-One Solution
             </h1>
             
-            <p className="text-gray-300 text-base sm:text-lg lg:text-xl mb-8 max-w-2xl leading-relaxed">
-              From digital campaigns to face-to-face grassroots outreach, we provide cutting-edge tools 
-              and direct the "right campaign" path for your vision, values, and voters.
+            <p className="text-gray-300 text-base sm:text-lg mb-10 max-w-2xl leading-relaxed">
+              From digital presence to boots on the ground, we deliver the tools, 
+              technology, and expertise that modern campaigns need to connect 
+              with voters and secure victory.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-6 mb-10">
-              <div className="flex items-center gap-3">
-                <span className="text-gray-400">Political Stories</span>
-                <span className="text-white font-semibold text-lg">12k</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-gray-400">Success</span>
-                <span className="text-white font-semibold text-lg">8 wins</span>
-              </div>
+            {/* Domain Search */}
+            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-2 flex items-center gap-2 max-w-xl mb-8">
+              <span className="text-white text-sm pl-3">Find Your Domain</span>
+              <input 
+                type="text" 
+                placeholder="Type here..."
+                className="flex-1 bg-transparent text-white placeholder-gray-400 px-3 py-2 outline-none"
+              />
+              <span className="text-gray-400 text-sm">.pride</span>
+              <button className="bg-primary-red hover:bg-red-600 text-white px-6 py-2 rounded-md transition-colors font-semibold">
+                Search →
+              </button>
             </div>
             
-            <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center mb-12">
-              <button className="bg-primary-red hover:bg-red-600 transition-colors px-8 py-4 rounded-md font-semibold text-white text-base shadow-lg">
-                Audit our campaign bundle
+            <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+              <button className="bg-primary-red hover:bg-red-600 transition-colors px-8 py-3 rounded-md font-semibold text-white shadow-lg">
+                Launch Your Campaign Today →
               </button>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <button className="text-white hover:text-gray-300 transition-colors flex items-center gap-2 text-sm">
-                  See the Pricing <span className="text-primary-red">→</span>
+              <div className="flex gap-6 text-sm">
+                <button className="text-white hover:text-gray-300 transition-colors">
+                  See Our Pricing →
                 </button>
-                <button className="text-white hover:text-gray-300 transition-colors flex items-center gap-2 text-sm">
-                  Schedule a Demo <span className="text-primary-red">→</span>
+                <button className="text-white hover:text-gray-300 transition-colors">
+                  Schedule a Demo →
                 </button>
               </div>
             </div>
@@ -408,29 +433,40 @@ const LandingPage = () => {
       </section>
 
       {/* Contact Form Section */}
-      <section className="py-16 lg:py-24 bg-gray-50">
+      <section className="py-20 lg:py-32 bg-gradient-to-b from-gray-50 to-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
               Ready to Launch Your <span className="text-primary-red">Winning Campaign?</span>
             </h2>
           </div>
           
           <div className="max-w-xl mx-auto">
-            <form onSubmit={handleSubmit} className="bg-gradient-to-br from-primary-red to-primary-pink rounded-2xl p-8 shadow-2xl relative">
-              <div className="absolute -bottom-8 -right-8 text-6xl font-bold text-gray-800 opacity-20 rotate-12">
-                Use your GHL form
+            <form onSubmit={handleSubmit} className="bg-gradient-to-br from-primary-red to-[#E63946] rounded-3xl p-8 lg:p-10 shadow-2xl relative overflow-hidden">
+              {/* Decorative text */}
+              <div className="absolute -bottom-4 -right-4 text-5xl lg:text-6xl font-bold text-black/20 rotate-12 pointer-events-none">
+                use your GHL form
               </div>
               
-              <div className="space-y-6 relative z-10">
+              <div className="space-y-5 relative z-10">
                 <div>
                   <input
                     type="text"
                     name="name"
-                    placeholder="Your Name"
+                    placeholder="First Name"
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50"
+                    className="w-full px-5 py-4 rounded-lg bg-white/20 backdrop-blur-sm border border-white/40 text-white placeholder-white/80 focus:outline-none focus:ring-2 focus:ring-white/60 focus:bg-white/25 transition-all"
+                    required
+                  />
+                </div>
+                
+                <div>
+                  <input
+                    type="text"
+                    name="lastName"
+                    placeholder="Last Name"
+                    className="w-full px-5 py-4 rounded-lg bg-white/20 backdrop-blur-sm border border-white/40 text-white placeholder-white/80 focus:outline-none focus:ring-2 focus:ring-white/60 focus:bg-white/25 transition-all"
                     required
                   />
                 </div>
@@ -439,10 +475,10 @@ const LandingPage = () => {
                   <input
                     type="email"
                     name="email"
-                    placeholder="E-mail"
+                    placeholder="Email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50"
+                    className="w-full px-5 py-4 rounded-lg bg-white/20 backdrop-blur-sm border border-white/40 text-white placeholder-white/80 focus:outline-none focus:ring-2 focus:ring-white/60 focus:bg-white/25 transition-all"
                     required
                   />
                 </div>
@@ -451,35 +487,32 @@ const LandingPage = () => {
                   <input
                     type="tel"
                     name="phone"
-                    placeholder="Phone Number"
+                    placeholder="Phone Number (optional)"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50"
-                    required
+                    className="w-full px-5 py-4 rounded-lg bg-white/20 backdrop-blur-sm border border-white/40 text-white placeholder-white/80 focus:outline-none focus:ring-2 focus:ring-white/60 focus:bg-white/25 transition-all"
                   />
                 </div>
                 
-                <div>
-                  <input
-                    type="text"
-                    name="campaign"
-                    placeholder="Which campaign are you interested in?"
-                    value={formData.campaign}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50"
+                <div className="flex items-start gap-3 pt-2">
+                  <input 
+                    type="checkbox" 
+                    id="consent"
+                    className="mt-1 w-4 h-4 rounded border-white/40 bg-white/20"
                     required
                   />
-                </div>
-                
-                <div className="text-xs text-white/70">
-                  By submitting this form, you agree to receive email and SMS communication from Campaign Butler.
+                  <label htmlFor="consent" className="text-xs text-white/90 leading-relaxed">
+                    I agree to receive text messages from Campaign Butler. By checking this box and providing your phone number,
+                    you are providing express consent to receive marketing and other messages, including those sent using an
+                    auto dialer, from Campaign Butler. <a href="#" className="underline">Read more</a>.
+                  </label>
                 </div>
                 
                 <button
                   type="submit"
-                  className="w-full bg-white text-primary-red font-bold py-3 px-6 rounded-lg hover:bg-gray-100 transition-colors"
+                  className="w-full bg-white text-primary-red font-bold py-4 px-6 rounded-lg hover:bg-gray-50 transition-colors shadow-lg text-lg"
                 >
-                  Get into the winning club
+                  Launch My Campaign →
                 </button>
               </div>
             </form>
@@ -488,41 +521,77 @@ const LandingPage = () => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-dark-900 text-white py-12">
+      <footer className="bg-gradient-to-b from-[#0A0E27] to-black text-white py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8">
-            <div>
-              <h3 className="text-xl font-bold mb-4">
+          <div className="grid md:grid-cols-12 gap-8 mb-12">
+            <div className="md:col-span-4">
+              <h3 className="text-2xl font-bold mb-3">
                 Campaign<span className="text-primary-red">Butler</span>
               </h3>
-              <p className="text-gray-400 text-sm">
-                Winning campaigns & Elections
+              <p className="text-gray-400 text-sm leading-relaxed">
+                Winning campaigns that drive<br />
+                real change & lasting impact
               </p>
             </div>
             
-            <div>
-              <h4 className="font-semibold mb-4">SUPPORT</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">Product Roadmap</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
+            <div className="md:col-span-2">
+              <h4 className="font-semibold mb-4 text-white">COMPANY</h4>
+              <ul className="space-y-3 text-sm text-gray-400">
+                <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Terms & Conditions</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
               </ul>
             </div>
             
-            <div>
-              <h4 className="font-semibold mb-4">DEVELOPMENT</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">Terms & Conditions</a></li>
+            <div className="md:col-span-2">
+              <h4 className="font-semibold mb-4 text-white">SUPPORT</h4>
+              <ul className="space-y-3 text-sm text-gray-400">
+                <li><a href="#" className="hover:text-white transition-colors">Support Center</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Campaign Resources</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Blog</a></li>
               </ul>
             </div>
             
-            <div>
-              <button className="bg-primary-red hover:bg-primary-pink transition-colors p-3 rounded-lg">
-                <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <div className="md:col-span-4 flex justify-end">
+              <div className="bg-gradient-to-br from-red-500 to-red-600 p-4 rounded-xl shadow-lg">
+                <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
                   <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
                 </svg>
-              </button>
+              </div>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-sm text-gray-400">
+              © 2025 Campaign Butler. All Rights Reserved.
+            </p>
+            <div className="flex items-center gap-4">
+              <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-lg flex items-center justify-center transition-colors">
+                <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </a>
+              <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-lg flex items-center justify-center transition-colors">
+                <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                </svg>
+              </a>
+              <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-lg flex items-center justify-center transition-colors">
+                <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                </svg>
+              </a>
+              <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-lg flex items-center justify-center transition-colors">
+                <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </a>
+              <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-lg flex items-center justify-center transition-colors">
+                <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                </svg>
+              </a>
             </div>
           </div>
         </div>
